@@ -545,7 +545,7 @@
                 </div>
                 <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted);">
                     <span id="auditProgressStep">Step 1/3: Resetting applicant records &amp; dispatching queue messages...</span>
-                    <span>Evaluating with Gemini 2.5 Flash</span>
+                    <span>Evaluating with Gemini 3.8 Flash</span>
                 </div>
             </div>
 
@@ -730,7 +730,7 @@
                         const pct = Math.max(10, Math.min(100, Math.round((completed / total) * 100)));
                         progressBar.style.width = pct + '%';
                         progressCount.textContent = `${completed} / ${total} Completed`;
-                        progressStep.textContent = `Evaluating candidates with Gemini 2.5 Flash Grounding Engine (${completed} scored)...`;
+                        progressStep.textContent = `Evaluating candidates with Gemini 3.8 Flash Grounding Engine (${completed} scored)...`;
 
                         if (stRes.data.is_complete || completed >= total) {
                             clearInterval(fairnessPollTimer);

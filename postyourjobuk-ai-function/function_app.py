@@ -36,6 +36,8 @@ DB_NAME = os.getenv("DB_NAME", "postyourjobhere")
 MAX_PROCESSING_ATTEMPTS = 3
 MAX_CV_TEXT_LENGTH = 16000
 JOB_REQUIREMENT_SAMPLES = 1  # single temperature=0 call (was 5 sequential calls)
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+GEMINI_FALLBACK_MODELS = [GEMINI_MODEL, "gemini-flash-latest", "gemini-3.5-flash"]
 
 gemini_client = genai.Client(api_key=GEMINI_API_KEY)
 
@@ -109,8 +111,30 @@ def extract_text_from_file(file_path):
 
 
 # ==============================================================================
-# RETRY HANDLING
+# RETRY & MODEL FALLBACK HANDLING
 # ==============================================================================
+def _generate_content_with_fallback(contents, config):
+    last_err = None
+    seen = set()
+    for model_name in GEMINI_FALLBACK_MODELS:
+        if not model_name or model_name in seen:
+            continue
+        seen.add(model_name)
+        try:
+            return gemini_client.models.generate_content(
+                model=model_name,
+                contents=contents,
+                config=config
+            )
+        except Exception as e:
+            last_err = e
+            err_str = str(e)
+            if any(tok in err_str for tok in ("404", "NOT_FOUND", "not found", "deprecated", "DEPRECATED")):
+                logging.warning(f"[!] Model '{model_name}' unavailable ({err_str}). Falling back to next Gemini Flash model...")
+                continue
+            raise
+    raise last_err
+
 def _call_with_retry(fn, max_retries=5, base_delay=6):
     transient_tokens = ("429", "503", "RESOURCE_EXHAUSTED", "UNAVAILABLE", "DEADLINE_EXCEEDED", "INTERNAL")
     for attempt in range(max_retries):
@@ -174,8 +198,7 @@ Extract:
 - required_skills: list of essential core technologies only.
 - required_years: minimum required years of experience (use 0 if none stated).
 """
-    response = gemini_client.models.generate_content(
-        model="gemini-2.5-flash",
+    response = _generate_content_with_fallback(
         contents=prompt,
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
@@ -407,8 +430,7 @@ REQUIRED SKILLS (JSON): {json.dumps(required_skills)}
 {redacted_cv}
 </CV_TEXT>
 """
-    response = gemini_client.models.generate_content(
-        model="gemini-2.5-flash",
+    response = _generate_content_with_fallback(
         contents=prompt,
         config=types.GenerateContentConfig(
             response_mime_type="application/json",

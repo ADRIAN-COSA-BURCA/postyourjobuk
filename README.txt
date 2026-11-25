@@ -15,7 +15,7 @@ The platform manages the complete recruitment lifecycle through an asynchronous,
 3. **2-Step Free ATS CV Builder (`/resume-builder` -> `/resume-builder/editor`):** Candidates without a CV can choose from **6 modern, recruiter-approved templates** (*Professional*, *Modern*, *Executive*, *Technical*, *Creative*, *Academic*), edit their details with a live A4 preview, and download a colour-styled, native vector PDF-1.4 document (`client/assets/js/resume.js`) compiled 100% client-side with zero external dependencies and 100% `PyPDF2` compatibility.
 4. **Candidate Application & Instant Email Receipt:** Candidates apply on `client/job.html` (`POST /api/apply`) by uploading their CV in PDF or DOCX format (protected by honeypot, timing trap, magic-byte MIME verification, and duplicate application detection). Upon submission, `server/Services/MailerService.php` dispatches an instant, branded HTML confirmation receipt (`sendApplicationConfirmation`) via Brevo SMTP (`careers@postyourjobuk.co.uk`) with `Reply-To` mapped to the hiring company.
 5. **Asynchronous Ingestion & Cloud Storage:** The PHP REST API streams the physical CV binary to Azure Blob Storage (`hranalyticalstorage` / `cv-storage`) and enqueues a lightweight Base64 JSON payload into Azure Storage Queue (`ai-processing-queue`).
-6. **Two-Stage Decoupled AI Evaluation:** An asynchronous Python 3.11 Azure Function (`postyourjobuk-ai-func`) triggers on the queue message, sanitizes PII (Stage 0), extracts factual claims via Google Gemini 2.5 Flash at `temperature = 0.0` (Stage 1), verifies every claim character-for-character through a deterministic Python Grounding Gate (Stage 2), calculates a Base-100 subtractive score, and commits a SHA-256 cryptographic audit fingerprint (`ai_audit_fingerprint`) to Azure MySQL.
+6. **Two-Stage Decoupled AI Evaluation:** An asynchronous Python 3.11 Azure Function (`postyourjobuk-ai-func`) triggers on the queue message, sanitizes PII (Stage 0), extracts factual claims via Google Gemini 3.8 Flash at `temperature = 0.0` (Stage 1), verifies every claim character-for-character through a deterministic Python Grounding Gate (Stage 2), calculates a Base-100 subtractive score, and commits a SHA-256 cryptographic audit fingerprint (`ai_audit_fingerprint`) to Azure MySQL.
 7. **Recruiter Review & Zero-CDN Canvas Analytics:** Calculated match scores, executive summaries, verbatim evidence quotes, and audit fingerprints automatically populate the recruiter’s sortable, filterable 4-column desktop applicant roster (`/applicants?job_id=...`) and 6-chart HTML5 `<canvas>` Analytics Suite (`/dashboard/analytics`).
 8. **ATS Pipeline Progression & Automated Follow-Up Emails:** Recruiters transition candidates across hiring stages (`reviewed` -> `interviewing` -> `hired` or `rejected`) using 1-click CSRF-protected pipeline actions (`POST /api/applicants/status`). Moving a candidate to `interviewing` automatically dispatches a personalized Interview Invitation email (`sendInterviewInvitation`) embedding the recruiter's live employer business card; moving to `hired` dispatches a formal Job Offer email (`sendJobOffer`); moving to `rejected` performs a silent database update.
 
@@ -30,7 +30,7 @@ The platform manages the complete recruitment lifecycle through an asynchronous,
 | Software Tier | Repository Directory | Technology Stack & Responsibilities |
 | :--- | :--- | :--- |
 | **Tier 1: Presentation Tier** | `client/` | Pure semantic HTML5 (11 entry points), consolidated CSS3 (`assets/css/styles.css`), and 7 modular Vanilla ES6+ JavaScript modules (`api.js`, `a11y.js`, `public.js`, `resume.js`, `recruiter.js`, `admin.js`, `charts.js`). Zero external CDN dependencies, custom HTML5 `<canvas>` charting engine, native PDF-1.4 vector compiler, and WCAG 2.1 Level AA keyboard/screen-reader accessibility. Served as Apache's `APACHE_DOCUMENT_ROOT` (`/var/www/html/client`). |
-| **Tier 2: Application & Business Logic Tier** | `server/` & `postyourjobuk-ai-function/` | **Synchronous REST API (`server/`):** Stateless/session-backed PHP 8.2 MVC REST API returning pure JSON (`Content-Type: application/json`) under `/api/*`. Placed outside the public web root and invoked via `client/api.php`. Enforces Zero-Trust session fingerprinting, `X-CSRF-Token` validation, and strict `tenant_id` BOLA guards.<br>**Asynchronous AI Worker (`postyourjobuk-ai-function/`):** Serverless Python 3.11 Azure Function executing Stage 0 PII Redaction, Stage 1 Gemini 2.5 Flash extraction, Stage 2 Python Grounding Gate, and Base-100 math scoring. |
+| **Tier 2: Application & Business Logic Tier** | `server/` & `postyourjobuk-ai-function/` | **Synchronous REST API (`server/`):** Stateless/session-backed PHP 8.2 MVC REST API returning pure JSON (`Content-Type: application/json`) under `/api/*`. Placed outside the public web root and invoked via `client/api.php`. Enforces Zero-Trust session fingerprinting, `X-CSRF-Token` validation, and strict `tenant_id` BOLA guards.<br>**Asynchronous AI Worker (`postyourjobuk-ai-function/`):** Serverless Python 3.11 Azure Function executing Stage 0 PII Redaction, Stage 1 Gemini 3.8 Flash extraction, Stage 2 Python Grounding Gate, and Base-100 math scoring. |
 | **Tier 3: Data & Storage Persistence Tier** | Azure Cloud Data Services | **Azure Database for MySQL Flexible Server (`hr-analytical-db` / `postyourjobhere`):** 7 relational tables (`tenants`, `jobs`, `applicants`, `fairness_audit_pairs`, `fairness_audit_runs`, `news_articles`, `system_logs`).<br>**Azure Blob Storage & Storage Queues (`hranalyticalstorage`):** Encrypted CV blob container (`cv-storage`) and asynchronous queue (`ai-processing-queue`). |
 
 ---
@@ -148,7 +148,7 @@ postyourjobuk6.8.2/
 │       └── StorageService.php              # Unified storage abstraction layer
 │
 ├── postyourjobuk-ai-function/              # TIER 3/4: SERVERLESS AI WORKER TIER (Python 3.11 Azure Function)
-│   ├── function_app.py                     # Stage 0 PII Redaction + Stage 1 Gemini 2.5 Flash Extraction/Grounding + Stage 2 Base-100 Math
+│   ├── function_app.py                     # Stage 0 PII Redaction + Stage 1 Gemini 3.8 Flash Extraction/Grounding + Stage 2 Base-100 Math
 │   ├── host.json                           # Azure Functions runtime & queue polling configuration
 │   └── requirements.txt                    # Python dependencies (azure-functions, google-genai, PyPDF2, python-docx, mysql-connector-python)
 │
@@ -170,7 +170,7 @@ To guarantee 100% explainability, eliminate LLM hallucinations, and prevent demo
 │ 1. Text Extraction & Stage 0 Regex PII Redaction (`redact_cv`)                 │
 │    └─► Strips names, emails, phone numbers, DOB, graduation years, & hobbies.  │
 │                                                                                │
-│ 2. Stage 1: Google Gemini 2.5 Flash API (Temperature = 0.0)                    │
+│ 2. Stage 1: Google Gemini 3.8 Flash API (Temperature = 0.0)                    │
 │    └─► Read-only factual evidence extractor (FORBIDDEN from scoring).          │
 │                                                                                │
 │ 3. Stage 2: Python Grounding Gate                                              │
@@ -185,7 +185,7 @@ To guarantee 100% explainability, eliminate LLM hallucinations, and prevent demo
 ```
 
 * **Stage 0 — Regex PII Anonymization:** Sanitizes CV text prior to AI inference, stripping candidate names (`CANDIDATE`), emails, phone numbers, explicit birth dates, graduation years, hobbies, and military context.
-* **Stage 1 — Factual Read-Only Extraction (Gemini 2.5 Flash):** Evaluates anonymized text at `temperature = 0.0` solely to identify core job requirements and propose verbatim evidence quotes. Gemini is strictly prohibited from scoring or ranking candidates.
+* **Stage 1 — Factual Read-Only Extraction (Gemini 3.8 Flash):** Evaluates anonymized text at `temperature = 0.0` solely to identify core job requirements and propose verbatim evidence quotes. Gemini is strictly prohibited from scoring or ranking candidates.
 * **Stage 2 — Python Grounding Gate:** Validates evidence character-for-character against raw text, performs `difflib` plagiarism detection (`>0.85` copy ratio), merges overlapping work histories, and applies a 50% weight reduction for non-domain roles.
 * **Stage 3 & 4 — Base-100 Subtractive Math Scoring & SHA-256 Fingerprinting:** Computes final scores using deterministic subtractive math (`Score = max(0, 100 - Skill Deduction - Experience Deduction)`) and commits an immutable SHA-256 cryptographic audit payload to MySQL.
 
