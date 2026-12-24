@@ -130,22 +130,24 @@
                     <div class="template-card" data-template="professional" data-title="The Professional (ATS Classic)">
                         <span class="selected-pill">✓ Selected</span>
                         <div>
-                            <div class="mini-a4-preview" style="border-top: 4px solid #1e293b;">
-                                <div style="border-bottom: 1.5px solid #0f172a; padding-bottom: 6px; margin-bottom: 8px;">
-                                    <div style="font-size: 11px; font-weight: 800; color: #0f172a;">ALEXANDER WRIGHT</div>
-                                    <div style="font-size: 6.5px; color: #475569; margin-top: 2px;">London, UK • alex@email.co.uk • +44 7700 900123</div>
+                            <div class="mini-a4-preview" aria-hidden="true" style="border-top: 4px solid #1e293b;">
+                                <div class="mini-a4-sheet">
+                                    <div style="border-bottom: 3px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px;">
+                                        <div style="font-size: 20px; font-weight: 800; color: #0f172a;">ALEXANDER WRIGHT</div>
+                                        <div style="font-size: 12px; color: #334155; margin-top: 4px;">London, UK • alex@email.co.uk • +44 7700 900123</div>
+                                    </div>
+                                    <div class="mini-sec-head" style="border-bottom: 2px solid #cbd5e1; padding-bottom: 4px;">Professional Summary</div>
+                                    <div class="mini-line full"></div><div class="mini-line med"></div>
+                                    <div class="mini-sec-head" style="border-bottom: 2px solid #cbd5e1; padding-bottom: 4px;">Work Experience</div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #1e293b; margin-bottom: 6px;"><span>Senior Software Engineer — FinTech UK</span><span>2021 – Present</span></div>
+                                    <div class="mini-line full"></div><div class="mini-line full"></div><div class="mini-line short"></div>
+                                    <div class="mini-sec-head" style="border-bottom: 2px solid #cbd5e1; padding-bottom: 4px;">Education &amp; Certifications</div>
+                                    <div class="mini-line med"></div><div class="mini-line short"></div>
                                 </div>
-                                <div class="mini-sec-head" style="border-bottom: 1px solid #cbd5e1; padding-bottom: 2px;">Professional Summary</div>
-                                <div class="mini-line full"></div><div class="mini-line med"></div>
-                                <div class="mini-sec-head" style="border-bottom: 1px solid #cbd5e1; padding-bottom: 2px;">Work Experience</div>
-                                <div style="display: flex; justify-content: space-between; font-size: 6.5px; font-weight: 700; color: #1e293b; margin-bottom: 3px;"><span>Senior Software Engineer — FinTech UK</span><span>2021 – Present</span></div>
-                                <div class="mini-line full"></div><div class="mini-line full"></div><div class="mini-line short"></div>
-                                <div class="mini-sec-head" style="border-bottom: 1px solid #cbd5e1; padding-bottom: 2px;">Education &amp; Certifications</div>
-                                <div class="mini-line med"></div><div class="mini-line short"></div>
                             </div>
                             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.4rem;">
-                                <h3 style="font-size: 1.15rem; color: #ffffff; margin: 0;">The Professional</h3>
-                                <span class="badge" style="${TEMPLATES.professional.badgeStyle} font-size: 0.7rem;">${TEMPLATES.professional.badge}</span>
+                                <h2 style="font-size: 1.15rem; color: #ffffff; margin: 0;">The Professional</h2>
+                                <span class="badge" style="${TEMPLATES.professional.badgeStyle} font-size: 0.75rem;">${TEMPLATES.professional.badge}</span>
                             </div>
                             <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1.25rem;">${TEMPLATES.professional.desc}</p>
                         </div>
@@ -156,30 +158,32 @@
                     <div class="template-card" data-template="modern" data-title="The Modern Accent">
                         <span class="selected-pill">✓ Selected</span>
                         <div>
-                            <div class="mini-a4-preview" style="padding: 0;">
-                                <div style="background: linear-gradient(135deg, #7c3aed, #4f46e5); color: #ffffff; padding: 12px 14px;">
-                                    <div style="font-size: 11px; font-weight: 800;">SOPHIA CHEN</div>
-                                    <div style="font-size: 6.5px; opacity: 0.9; margin-top: 2px;">Product &amp; Cloud Architect • Manchester • sophia@domain.uk</div>
-                                </div>
-                                <div style="padding: 10px 14px;">
-                                    <div class="mini-sec-head" style="color: #7c3aed; margin-top: 2px;">Career Profile</div>
-                                    <div class="mini-line full"></div><div class="mini-line med"></div>
-                                    <div class="mini-sec-head" style="color: #7c3aed;">Experience &amp; Impact</div>
-                                    <div style="border-left: 2px solid #8b5cf6; padding-left: 6px; margin-bottom: 6px;">
-                                        <div style="font-size: 6.5px; font-weight: 700; color: #1e293b; margin-bottom: 2px;">Lead Platform Engineer (2022 – Present)</div>
-                                        <div class="mini-line full"></div><div class="mini-line med"></div>
+                            <div class="mini-a4-preview" aria-hidden="true">
+                                <div class="mini-a4-sheet no-pad">
+                                    <div style="background-color: #6d28d9; background-image: linear-gradient(135deg, #6d28d9, #4f46e5); color: #ffffff; padding: 20px 24px;">
+                                        <div style="font-size: 20px; font-weight: 800; color: #ffffff;">SOPHIA CHEN</div>
+                                        <div style="font-size: 12px; color: #ffffff; margin-top: 4px;">Product &amp; Cloud Architect • Manchester • sophia@domain.uk</div>
                                     </div>
-                                    <div class="mini-sec-head" style="color: #7c3aed;">Verified Skills</div>
-                                    <div style="display: flex; gap: 3px; flex-wrap: wrap;">
-                                        <span style="background: #ede9fe; color: #6d28d9; font-size: 5.5px; font-weight: 700; padding: 2px 5px; border-radius: 3px;">Docker</span>
-                                        <span style="background: #ede9fe; color: #6d28d9; font-size: 5.5px; font-weight: 700; padding: 2px 5px; border-radius: 3px;">PHP MVC</span>
-                                        <span style="background: #ede9fe; color: #6d28d9; font-size: 5.5px; font-weight: 700; padding: 2px 5px; border-radius: 3px;">MySQL</span>
+                                    <div style="padding: 18px 24px;">
+                                        <div class="mini-sec-head" style="color: #6d28d9; margin-top: 4px;">Career Profile</div>
+                                        <div class="mini-line full"></div><div class="mini-line med"></div>
+                                        <div class="mini-sec-head" style="color: #6d28d9;">Experience &amp; Impact</div>
+                                        <div style="border-left: 4px solid #7c3aed; padding-left: 10px; margin-bottom: 10px;">
+                                            <div style="font-size: 12px; font-weight: 700; color: #1e293b; margin-bottom: 4px;">Lead Platform Engineer (2022 – Present)</div>
+                                            <div class="mini-line full"></div><div class="mini-line med"></div>
+                                        </div>
+                                        <div class="mini-sec-head" style="color: #6d28d9;">Verified Skills</div>
+                                        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                            <span style="background: #ede9fe; color: #5b21b6; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 5px;">Docker</span>
+                                            <span style="background: #ede9fe; color: #5b21b6; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 5px;">PHP MVC</span>
+                                            <span style="background: #ede9fe; color: #5b21b6; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 5px;">MySQL</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.4rem;">
-                                <h3 style="font-size: 1.15rem; color: #ffffff; margin: 0;">The Modern</h3>
-                                <span class="badge" style="${TEMPLATES.modern.badgeStyle} font-size: 0.7rem;">${TEMPLATES.modern.badge}</span>
+                                <h2 style="font-size: 1.15rem; color: #ffffff; margin: 0;">The Modern</h2>
+                                <span class="badge" style="${TEMPLATES.modern.badgeStyle} font-size: 0.75rem;">${TEMPLATES.modern.badge}</span>
                             </div>
                             <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1.25rem;">${TEMPLATES.modern.desc}</p>
                         </div>
@@ -190,20 +194,22 @@
                     <div class="template-card" data-template="executive" data-title="The Executive Minimalist">
                         <span class="selected-pill">✓ Selected</span>
                         <div>
-                            <div class="mini-a4-preview" style="border-top: 8px solid #0f172a;">
-                                <div style="text-align: center; border-bottom: 1px solid #cbd5e1; padding-bottom: 7px; margin-bottom: 8px;">
-                                    <div style="font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: #0f172a;">ELEANOR VANCE</div>
-                                    <div style="font-size: 6px; color: #64748b; margin-top: 2px; text-transform: uppercase;">Operations Director • Edinburgh • +44 7911 123456</div>
+                            <div class="mini-a4-preview" aria-hidden="true" style="border-top: 8px solid #0f172a;">
+                                <div class="mini-a4-sheet">
+                                    <div style="text-align: center; border-bottom: 2px solid #cbd5e1; padding-bottom: 12px; margin-bottom: 14px;">
+                                        <div style="font-size: 20px; font-weight: 800; letter-spacing: 0.1em; color: #0f172a;">ELEANOR VANCE</div>
+                                        <div style="font-size: 12px; color: #475569; margin-top: 4px; text-transform: uppercase;">Operations Director • Edinburgh • +44 7911 123456</div>
+                                    </div>
+                                    <div class="mini-sec-head" style="text-align: center; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 4px;">Executive Summary</div>
+                                    <div class="mini-line full" style="margin: 0 auto 8px auto;"></div><div class="mini-line med" style="margin: 0 auto 12px auto;"></div>
+                                    <div class="mini-sec-head" style="text-align: center; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 4px;">Leadership Experience</div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #0f172a; margin-bottom: 6px;"><span>Head of Operations — Sterling Group</span><span>2020 – Present</span></div>
+                                    <div class="mini-line full"></div><div class="mini-line med"></div>
                                 </div>
-                                <div class="mini-sec-head" style="text-align: center; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 2px;">Executive Summary</div>
-                                <div class="mini-line full" style="margin: 0 auto 4px auto;"></div><div class="mini-line med" style="margin: 0 auto 6px auto;"></div>
-                                <div class="mini-sec-head" style="text-align: center; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 2px;">Leadership Experience</div>
-                                <div style="display: flex; justify-content: space-between; font-size: 6.5px; font-weight: 700; color: #0f172a; margin-bottom: 3px;"><span>Head of Operations — Sterling Group</span><span>2020 – Present</span></div>
-                                <div class="mini-line full"></div><div class="mini-line med"></div>
                             </div>
                             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.4rem;">
-                                <h3 style="font-size: 1.15rem; color: #ffffff; margin: 0;">The Executive</h3>
-                                <span class="badge" style="${TEMPLATES.executive.badgeStyle} font-size: 0.7rem;">${TEMPLATES.executive.badge}</span>
+                                <h2 style="font-size: 1.15rem; color: #ffffff; margin: 0;">The Executive</h2>
+                                <span class="badge" style="${TEMPLATES.executive.badgeStyle} font-size: 0.75rem;">${TEMPLATES.executive.badge}</span>
                             </div>
                             <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1.25rem;">${TEMPLATES.executive.desc}</p>
                         </div>
@@ -214,83 +220,89 @@
                     <div class="template-card" data-template="technical" data-title="The Technical Specialist">
                         <span class="selected-pill">✓ Selected</span>
                         <div>
-                            <div class="mini-a4-preview" style="border-left: 6px solid #059669;">
-                                <div style="display: flex; justify-content: space-between; border-bottom: 1.5px solid #059669; padding-bottom: 6px; margin-bottom: 6px;">
-                                    <div>
-                                        <div style="font-size: 10.5px; font-weight: 800; color: #064e3b;">MARCUS REID</div>
-                                        <div style="font-size: 6px; color: #059669; font-weight: 700;">DevOps &amp; Backend Specialist</div>
+                            <div class="mini-a4-preview" aria-hidden="true" style="border-left: 6px solid #047857;">
+                                <div class="mini-a4-sheet">
+                                    <div style="display: flex; justify-content: space-between; border-bottom: 3px solid #047857; padding-bottom: 10px; margin-bottom: 12px;">
+                                        <div>
+                                            <div style="font-size: 20px; font-weight: 800; color: #064e3b;">MARCUS REID</div>
+                                            <div style="font-size: 12px; color: #047857; font-weight: 700;">DevOps &amp; Backend Specialist</div>
+                                        </div>
+                                        <div style="font-size: 12px; color: #334155; text-align: right;">github.com/mreid<br>Bristol, UK</div>
                                     </div>
-                                    <div style="font-size: 5.5px; color: #475569; text-align: right;">github.com/mreid<br>Bristol, UK</div>
+                                    <div class="mini-sec-head" style="color: #065f46; margin-top: 8px;">Core Technical Stack</div>
+                                    <div style="background: #ecfdf5; border: 2px solid #a7f3d0; padding: 8px; border-radius: 6px; font-size: 12px; color: #065f46; font-family: monospace; margin-bottom: 12px;">PHP 8.2 • MySQL • Docker • Azure • CI/CD</div>
+                                    <div class="mini-sec-head" style="color: #065f46;">Engineering Experience</div>
+                                    <div style="font-size: 12px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">Platform Engineer | CloudScale (2021 – 2026)</div>
+                                    <div class="mini-line full"></div><div class="mini-line med"></div>
                                 </div>
-                                <div class="mini-sec-head" style="color: #065f46; margin-top: 4px;">Core Technical Stack</div>
-                                <div style="background: #ecfdf5; border: 1px solid #a7f3d0; padding: 4px; border-radius: 4px; font-size: 5.5px; color: #065f46; font-family: monospace; margin-bottom: 6px;">PHP 8.2 • MySQL • Docker • Azure • CI/CD</div>
-                                <div class="mini-sec-head" style="color: #065f46;">Engineering Experience</div>
-                                <div style="font-size: 6.5px; font-weight: 700; color: #0f172a; margin-bottom: 2px;">Platform Engineer | CloudScale (2021 – 2026)</div>
-                                <div class="mini-line full"></div><div class="mini-line med"></div>
                             </div>
                             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.4rem;">
-                                <h3 style="font-size: 1.15rem; color: #ffffff; margin: 0;">The Technical</h3>
-                                <span class="badge" style="${TEMPLATES.technical.badgeStyle} font-size: 0.7rem;">${TEMPLATES.technical.badge}</span>
+                                <h2 style="font-size: 1.15rem; color: #ffffff; margin: 0;">The Technical</h2>
+                                <span class="badge" style="${TEMPLATES.technical.badgeStyle} font-size: 0.75rem;">${TEMPLATES.technical.badge}</span>
                             </div>
                             <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1.25rem;">${TEMPLATES.technical.desc}</p>
                         </div>
                         <button type="button" class="btn btn-ghost w-100 template-select-btn" style="width: 100%; border-color: rgba(255,255,255,0.2); font-size: 0.85rem;">Select "The Technical"</button>
                     </div>
 
-                    <!-- 5. Creative Studio (NEW) -->
+                    <!-- 5. Creative Studio -->
                     <div class="template-card" data-template="creative" data-title="The Creative Studio">
                         <span class="selected-pill">✓ Selected</span>
                         <div>
-                            <div class="mini-a4-preview" style="padding: 0;">
-                                <div style="background: linear-gradient(135deg, #e11d48, #be123c); color: #ffffff; padding: 12px 14px;">
-                                    <div style="font-size: 11px; font-weight: 800; letter-spacing: 0.03em;">OLIVIA BENNETT</div>
-                                    <div style="font-size: 6.5px; opacity: 0.92; margin-top: 2px;">Lead UX &amp; Product Strategist • London • olivia@design.uk</div>
-                                </div>
-                                <div style="padding: 10px 14px;">
-                                    <div class="mini-sec-head" style="color: #be123c; border-bottom: 1px solid #fecdd3; padding-bottom: 2px;">Creative &amp; Product Profile</div>
-                                    <div class="mini-line full"></div><div class="mini-line med"></div>
-                                    <div class="mini-sec-head" style="color: #be123c; border-bottom: 1px solid #fecdd3; padding-bottom: 2px;">Selected Career Highlights</div>
-                                    <div style="font-size: 6.5px; font-weight: 700; color: #0f172a; margin-bottom: 2px;">Principal Product Designer — StudioNova (2022 – Present)</div>
-                                    <div class="mini-line full"></div><div class="mini-line short"></div>
-                                    <div class="mini-sec-head" style="color: #be123c;">Core Capabilities</div>
-                                    <div style="display: flex; gap: 3px; flex-wrap: wrap;">
-                                        <span style="background: #ffe4e6; color: #be123c; font-size: 5.5px; font-weight: 700; padding: 2px 5px; border-radius: 3px;">Design Systems</span>
-                                        <span style="background: #ffe4e6; color: #be123c; font-size: 5.5px; font-weight: 700; padding: 2px 5px; border-radius: 3px;">WCAG 2.1 AA</span>
-                                        <span style="background: #ffe4e6; color: #be123c; font-size: 5.5px; font-weight: 700; padding: 2px 5px; border-radius: 3px;">Frontend UI</span>
+                            <div class="mini-a4-preview" aria-hidden="true">
+                                <div class="mini-a4-sheet no-pad">
+                                    <div style="background-color: #be123c; background-image: linear-gradient(135deg, #be123c, #9f1239); color: #ffffff; padding: 20px 24px;">
+                                        <div style="font-size: 20px; font-weight: 800; letter-spacing: 0.03em; color: #ffffff;">OLIVIA BENNETT</div>
+                                        <div style="font-size: 12px; color: #ffffff; margin-top: 4px;">Lead UX &amp; Product Strategist • London • olivia@design.uk</div>
+                                    </div>
+                                    <div style="padding: 18px 24px;">
+                                        <div class="mini-sec-head" style="color: #be123c; border-bottom: 2px solid #fecdd3; padding-bottom: 4px;">Creative &amp; Product Profile</div>
+                                        <div class="mini-line full"></div><div class="mini-line med"></div>
+                                        <div class="mini-sec-head" style="color: #be123c; border-bottom: 2px solid #fecdd3; padding-bottom: 4px;">Selected Career Highlights</div>
+                                        <div style="font-size: 12px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">Principal Product Designer — StudioNova (2022 – Present)</div>
+                                        <div class="mini-line full"></div><div class="mini-line short"></div>
+                                        <div class="mini-sec-head" style="color: #be123c;">Core Capabilities</div>
+                                        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                            <span style="background: #ffe4e6; color: #9f1239; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 5px;">Design Systems</span>
+                                            <span style="background: #ffe4e6; color: #9f1239; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 5px;">WCAG 2.1 AA</span>
+                                            <span style="background: #ffe4e6; color: #9f1239; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 5px;">Frontend UI</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.4rem;">
-                                <h3 style="font-size: 1.15rem; color: #ffffff; margin: 0;">The Creative</h3>
-                                <span class="badge" style="${TEMPLATES.creative.badgeStyle} font-size: 0.7rem;">${TEMPLATES.creative.badge}</span>
+                                <h2 style="font-size: 1.15rem; color: #ffffff; margin: 0;">The Creative</h2>
+                                <span class="badge" style="${TEMPLATES.creative.badgeStyle} font-size: 0.75rem;">${TEMPLATES.creative.badge}</span>
                             </div>
                             <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1.25rem;">${TEMPLATES.creative.desc}</p>
                         </div>
                         <button type="button" class="btn btn-ghost w-100 template-select-btn" style="width: 100%; border-color: rgba(255,255,255,0.2); font-size: 0.85rem;">Select "The Creative"</button>
                     </div>
 
-                    <!-- 6. Academic & Clinical (NEW) -->
+                    <!-- 6. Academic & Clinical -->
                     <div class="template-card" data-template="academic" data-title="The Academic & Clinical">
                         <span class="selected-pill">✓ Selected</span>
                         <div>
-                            <div class="mini-a4-preview" style="padding: 0;">
-                                <div style="background: linear-gradient(135deg, #0284c7, #0369a1); color: #ffffff; padding: 12px 14px;">
-                                    <div style="font-size: 11px; font-weight: 800; letter-spacing: 0.03em;">DR. HANNAH PATEL</div>
-                                    <div style="font-size: 6.5px; opacity: 0.92; margin-top: 2px;">Advanced Clinical Practitioner • Leeds • h.patel@nhs.uk</div>
-                                </div>
-                                <div style="padding: 10px 14px;">
-                                    <div class="mini-sec-head" style="color: #0369a1; border-bottom: 1px solid #bae6fd; padding-bottom: 2px;">Clinical &amp; Academic Summary</div>
-                                    <div class="mini-line full"></div><div class="mini-line med"></div>
-                                    <div class="mini-sec-head" style="color: #0369a1; border-bottom: 1px solid #bae6fd; padding-bottom: 2px;">Appointments &amp; Practice</div>
-                                    <div style="font-size: 6.5px; font-weight: 700; color: #0f172a; margin-bottom: 2px;">Lead Nurse Practitioner — NHS Trust (2021 – Present)</div>
-                                    <div class="mini-line full"></div><div class="mini-line med"></div>
-                                    <div class="mini-sec-head" style="color: #0369a1; border-bottom: 1px solid #bae6fd; padding-bottom: 2px;">Registrations &amp; Qualifications</div>
-                                    <div class="mini-line med"></div><div class="mini-line short"></div>
+                            <div class="mini-a4-preview" aria-hidden="true">
+                                <div class="mini-a4-sheet no-pad">
+                                    <div style="background-color: #0369a1; background-image: linear-gradient(135deg, #0369a1, #075985); color: #ffffff; padding: 20px 24px;">
+                                        <div style="font-size: 20px; font-weight: 800; letter-spacing: 0.03em; color: #ffffff;">DR. HANNAH PATEL</div>
+                                        <div style="font-size: 12px; color: #ffffff; margin-top: 4px;">Advanced Clinical Practitioner • Leeds • h.patel@nhs.uk</div>
+                                    </div>
+                                    <div style="padding: 18px 24px;">
+                                        <div class="mini-sec-head" style="color: #0369a1; border-bottom: 2px solid #bae6fd; padding-bottom: 4px;">Clinical &amp; Academic Summary</div>
+                                        <div class="mini-line full"></div><div class="mini-line med"></div>
+                                        <div class="mini-sec-head" style="color: #0369a1; border-bottom: 2px solid #bae6fd; padding-bottom: 4px;">Appointments &amp; Practice</div>
+                                        <div style="font-size: 12px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">Lead Nurse Practitioner — NHS Trust (2021 – Present)</div>
+                                        <div class="mini-line full"></div><div class="mini-line med"></div>
+                                        <div class="mini-sec-head" style="color: #0369a1; border-bottom: 2px solid #bae6fd; padding-bottom: 4px;">Registrations &amp; Qualifications</div>
+                                        <div class="mini-line med"></div><div class="mini-line short"></div>
+                                    </div>
                                 </div>
                             </div>
                             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.4rem;">
-                                <h3 style="font-size: 1.15rem; color: #ffffff; margin: 0;">The Academic &amp; Clinical</h3>
-                                <span class="badge" style="${TEMPLATES.academic.badgeStyle} font-size: 0.7rem;">${TEMPLATES.academic.badge}</span>
+                                <h2 style="font-size: 1.15rem; color: #ffffff; margin: 0;">The Academic &amp; Clinical</h2>
+                                <span class="badge" style="${TEMPLATES.academic.badgeStyle} font-size: 0.75rem;">${TEMPLATES.academic.badge}</span>
                             </div>
                             <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1.25rem;">${TEMPLATES.academic.desc}</p>
                         </div>

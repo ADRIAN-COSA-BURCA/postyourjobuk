@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Free ATS CV &amp; Resume Builder — PostYourJobUK</title>
-    <link rel="stylesheet" href="/assets/css/styles.css?v=11">
+    <link rel="stylesheet" href="/assets/css/styles.css?v=12">
     <style>
         .resume-gallery-grid {
             display: grid;
@@ -61,7 +61,7 @@
             background: #ffffff;
             border-radius: 10px;
             margin-bottom: 1.25rem;
-            padding: 14px;
+            padding: 0;
             color: #0f172a;
             font-family: system-ui, -apple-system, sans-serif;
             box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08), 0 6px 16px rgba(0,0,0,0.25);
@@ -70,21 +70,32 @@
             text-align: left;
             user-select: none;
         }
+        .mini-a4-sheet {
+            width: 185.2%;
+            min-height: 454px;
+            transform: scale(0.54);
+            transform-origin: top left;
+            padding: 24px;
+            box-sizing: border-box;
+        }
+        .mini-a4-sheet.no-pad {
+            padding: 0;
+        }
         .mini-line {
-            height: 5px;
+            height: 9px;
             background: #cbd5e1;
-            border-radius: 3px;
-            margin-bottom: 5px;
+            border-radius: 5px;
+            margin-bottom: 9px;
         }
         .mini-line.short { width: 45%; }
         .mini-line.med { width: 72%; }
         .mini-line.full { width: 95%; }
         .mini-sec-head {
-            font-size: 6.5px;
+            font-size: 12px;
             font-weight: 800;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            margin: 8px 0 4px 0;
+            margin: 14px 0 8px 0;
             color: #334155;
         }
         .start-build-bar {
@@ -105,11 +116,11 @@
             font-size: 1rem;
             font-weight: 700;
             border-radius: 999px;
-            border: none;
+            border: 1px solid #6b7280;
             transition: all 0.25s ease;
             cursor: not-allowed;
-            background: #374151;
-            color: #9ca3af;
+            background-color: #374151;
+            color: #f3f4f6;
             display: inline-flex;
             align-items: center;
             gap: 0.6rem;
@@ -117,9 +128,11 @@
         }
         .btn-start-build.active {
             cursor: pointer;
-            background: linear-gradient(135deg, #10b981, #059669);
+            background-color: #047857;
+            background-image: linear-gradient(135deg, #047857, #065f46);
+            border-color: #047857;
             color: #ffffff;
-            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.45);
+            box-shadow: 0 8px 25px rgba(4, 120, 87, 0.45);
         }
         /* Editor Styles */
         .builder-layout {
@@ -244,9 +257,9 @@
 
     <div id="app-footer"></div>
 
-    <script src="/assets/js/api.js?v=11"></script>
-    <script src="/assets/js/a11y.js?v=11"></script>
-    <script src="/assets/js/resume.js?v=11"></script>
+    <script src="/assets/js/api.js?v=12"></script>
+    <script src="/assets/js/a11y.js?v=12"></script>
+    <script src="/assets/js/resume.js?v=12"></script>
     <script>
         document.addEventListener('DOMContentLoaded', async function () {
             const session = await window.AppApi.initSession();
