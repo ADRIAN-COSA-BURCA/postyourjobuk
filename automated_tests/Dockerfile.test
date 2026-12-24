@@ -1,0 +1,37 @@
+FROM php:8.2-apache
+
+# 1. Install system dependencies (same as production Dockerfile)
+RUN apt-get update && apt-get install -y \
+    libzip-dev \
+    libcurl4-openssl-dev \
+    libxml2-dev \
+    libonig-dev \
+    zip \
+    unzip \
+    && rm -rf /var/lib/apt/lists/*
+
+# 2. Install required PHP extensions
+RUN docker-php-ext-install mysqli pdo pdo_mysql zip curl mbstring xml
+
+# 3. Install Composer & PHPUnit 10.5 PHAR for isolated automated testing
+RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/bin --filename=composer \
+    && curl -sSL https://phar.phpunit.de/phpunit-10.5.phar -o /usr/local/bin/phpunit \
+    && chmod +x /usr/local/bin/phpunit
+
+# 4. Enable Apache rewrite module and point DocumentRoot to /var/www/html/client
+RUN a2enmod rewrite \
+    && sed -i '/<Directory \/var\/www\/>/,/<\/Directory>/ s/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf
+ENV APACHE_DOCUMENT_ROOT=/var/www/html/client
+RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
+    && sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf \
+    && sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf
+
+WORKDIR /var/www/html
+
+# 5. Install Composer dependencies (same as production Dockerfile)
+COPY composer.json composer.lock* ./
+RUN composer config policy.advisories.block false && composer update phpmailer/phpmailer --no-dev --optimize-autoloader --no-interaction
+
+# 6. Copy application and ensure writable local uploads directory for failover tests
+COPY . /var/www/html/
+RUN mkdir -p /var/www/html/uploads/cvs && chown -R www-data:www-data /var/www/html/uploads

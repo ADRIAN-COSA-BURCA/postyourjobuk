@@ -14,6 +14,13 @@ class AdminAuth {
         }
 
         if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {
+            if (isset($_SESSION['tenant_id']) && (int)$_SESSION['tenant_id'] > 0) {
+                Helpers::jsonResponse([
+                    'success'  => false,
+                    'error'    => 'Forbidden: Super-Admin privileges required.',
+                    'redirect' => '/dashboard'
+                ], 403);
+            }
             Helpers::jsonResponse([
                 'success'  => false,
                 'error'    => 'Admin authentication required.',

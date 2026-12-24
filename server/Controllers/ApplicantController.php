@@ -245,24 +245,13 @@ class ApplicantController extends BaseController {
             $this->json(['success' => false, 'error' => 'Your CV file is too large (maximum allowed size is 5 MB).'], 422);
         }
 
-        if (function_exists('finfo_open') && !empty($cvFile['tmp_name']) && file_exists($cvFile['tmp_name'])) {
-            $finfo = finfo_open(FILEINFO_MIME_TYPE);
-            $detectedMime = finfo_file($finfo, $cvFile['tmp_name']);
-            finfo_close($finfo);
-
-            $allowedMimes = [
-                'application/pdf',
-                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                'application/octet-stream',
-                'application/zip'
-            ];
-            if (!in_array($detectedMime, $allowedMimes, true)) {
-                $this->json(['success' => false, 'error' => 'Invalid file format. Please upload a genuine PDF or DOCX file.'], 422);
-            }
+        $storageService = new StorageService();
+        $validation = $storageService->validateUpload($cvFile);
+        if (!$validation['valid']) {
+            $this->json(['success' => false, 'error' => $validation['error']], 422);
         }
 
         try {
-            $storageService   = new StorageService();
             $storagePath      = $storageService->store($cvFile, $tenantId, $jobId);
             $rawBasename      = basename((string)$cvFile['name']);
             $cleanBase        = preg_replace('/[^A-Za-z0-9._-]/', '_', pathinfo($rawBasename, PATHINFO_FILENAME));

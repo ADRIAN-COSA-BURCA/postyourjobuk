@@ -1,3 +1,5 @@
 postyourjobuk-ai-function/
 .git/
 vendor/
+automated_tests/
+.pytest_cache/
